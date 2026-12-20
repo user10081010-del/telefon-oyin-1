@@ -1,9 +1,9 @@
 import React, { useRef, useState, useMemo } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, PanResponder, Animated, StatusBar } from "react-native";
 import { Canvas } from "@react-three/fiber/native";
-import { BIOMES } from "./src/biomes";
-import Scene, { buildLayout } from "./src/World";
-import Joystick from "./src/Joystick";
+import { BIOMES } from "./biomes";
+import Scene, { buildLayout } from "./World";
+import Joystick from "./Joystick";
 
 export default function App() {
   const [bi, setBi] = useState(0);

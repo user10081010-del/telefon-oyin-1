@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Sokin Sayyor",
+    "slug": "sokin-sayyor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "android": {
+      "package": "uz.sokinsayyor.app",
+      "versionCode": 1
+    }
+  }
+}
