@@ -3,43 +3,39 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, build-apk]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        # Loyiha qaysi papkada bo'lsa shuni yozing.
-        # Agar package.json reponing ildizida bo'lsa: "."
-        # Agar "mobile" papkada bo'lsa: "mobile"
-        working-directory: mobile
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 26
+          cache: npm
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Paketlarni o'rnatish
-        run: npm install
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Android loyihasini yaratish
+      - name: Generate Android project
         run: npx expo prebuild --platform android --no-install
 
-      - name: APK yig'ish
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
 
-      - name: APK ni yuklash
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: sokin-sayyor-apk
-          path: mobile/android/app/build/outputs/apk/release/*.apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

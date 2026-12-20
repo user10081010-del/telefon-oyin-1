@@ -1,0 +1,21 @@
+{
+  "name": "sokin-sayyor",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "expo": "~58.0.4",
+    "expo-asset": "~58.0.12",
+    "expo-file-system": "~58.0.5",
+    "expo-gl": "~58.0.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "three": "0.187.0"
+  }
+}
